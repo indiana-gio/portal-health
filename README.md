@@ -1,6 +1,8 @@
 # portal-health
 A health check system and dashboard for publicly distributing uptime information about ArcGIS Enterprise deployments. 
 
+<img width="1901" height="863" alt="screenshot of a dashboard showing server uptime for the IGIO." src="https://github.com/user-attachments/assets/91117e61-229e-40c7-921d-6037ca25157f" />
+
 This is the public version of the system behind [https://gismonitor.gio.in.gov/status/](https://gismonitor.gio.in.gov/status/).
 
 ## Health check system
