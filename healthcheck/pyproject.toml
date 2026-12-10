@@ -1,0 +1,23 @@
+[project]
+name = "healthcheck"
+version = "2.0.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tim Clark", email = "TimClark@iot.IN.gov" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "arcgis>=2.4.3",
+    "polars>=1.42.1",
+    "pytz>=2026.2",
+    "requests>=2.34.2",
+    "toml>=0.10.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.5,<0.11.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+healthcheck = "healthcheck.__init__:main"

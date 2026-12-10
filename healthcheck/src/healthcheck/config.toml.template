@@ -1,0 +1,63 @@
+[healthcheck]
+status_layer= # portal id of the healthcheck status layer
+status_layer_time_field= # timestamp field
+portal_site= # ie https://domain.com 
+server_site= # ie https://domain.com/server
+timezone= # ie America/Indianapolis
+get_timeout=15
+delete_timeout=100
+check_interval=3 #in minutes; does NOT automatically modify cron job, just for reference in the script. you must set this to equal your cron interval
+
+[agol]
+url= # ie https://domain.maps.arcgis.com
+username=
+password=
+
+[portal]
+url= # ie "https://domain.com /portal/home"
+username=
+password=
+
+[query]
+item_id= # portal id of test layer
+query= # where statement like "name = 'Elkhart'", its recommended to pick a query that returns 1 row
+
+[geocoder.url]
+url_string= # full GET url string for a geocode. You can fill out the geocode api form and copy it. ie "https://gisdata.in.gov/server/rest/services/Geocode/State_Geocoder_MultiRole_WGS84/GeocodeServer/geocodeAddresses?addresses=%7B%0D%0A++%22records%22%3A+%5B%0D%0A++++%7B%0D%0A++++++%22attributes%22%3A+%7B%0D%0A++++++++%22OBJECTID%22%3A+1%2C%0D%0A++++++++%22Address%22%3A+%22100+N+Senate+Ave%22%2C%0D%0A++++++++%22City%22%3A+%22Indianapolis%22%2C%0D%0A++++++++%22Region%22%3A+%22IN%22%2C%0D%0A++++++++%22Postal%22%3A+%2246204%22%0D%0A++++++%7D%0D%0A++++%7D%5D%0D%0A%7D&category=&sourceCountry=&matchOutOfRange=true&langCode=&locationType=&searchExtent=&outSR=4326&outFields=ResultID%2CScore&preferredLabelValues=&f=pjson"
+
+# use toml.dumps to properly format the full geocode result. This is loaded to a 
+# python dictionary and matched with the python dictionary produced from 
+# json.loads on the server response
+[[geocoder.locations]]
+address ="100 N SENATE AVE, INDIANAPOLIS, IN, 46204"
+score = 100
+
+[geocoder.locations.location]
+x = -86.164308
+y = 39.769056
+[geocoder.locations.attributes]
+ResultID = 1
+Score = 100
+
+[geocoder.spatialReference]
+wkid = 4326
+latestWkid = 4326
+
+[imagery]
+url='https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2016_2020_DEM/ImageServer/identify?f=json&geometryType=esriGeometryPoint&geometry=%7b%22spatialReference%22:%7b%22latestWkid%22:3857,%22wkid%22:102100%7d,%22x%22:-9527280.95013818,%22y%22:4972357.328055311%7d&mosaicRule=%7b%22ascending%22:true,%22mosaicMethod%22:%22esriMosaicNorthwest%22,%22mosaicOperation%22:%22MT_BLEND%22%7d&pixelSize=%7b%22spatialReference%22:%7b%22latestWkid%22:3857,%22wkid%22:102100%7d,%22x%22:1222.992452562495,%22y%22:1222.992452562495%7d&returnGeometry=true&returnCatalogItems=true&returnPixelValues=true&maxItemCount=1&processAsMultidimensional=false'
+
+[publishing]
+poly_url= #direct path to hosted shapefile zip 
+local_fallback='healthcheck/data/TestPolyLocal.zip' # relative path to project root
+folder_name=
+service_name=
+
+
+[outage]
+status_layer= #status layer server url
+outage_layer= #outage report server url
+teams_endpoint= # teams endpoint url for triggering auto cards
+single_service_down_minutes=15 # minutes for a single service to be down to trigger outage
+concurrent_services_down=3 # number of concurrent services down for any amount of time to trigger outage
+monitored_services= # list of services (matching the column names ) ["accessdata", "healthcheck", "federation", "geocoder", "imagery"]
+notifications_enabled=true

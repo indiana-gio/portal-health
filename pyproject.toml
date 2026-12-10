@@ -1,0 +1,38 @@
+[project]
+name = "portal-health"
+version = "1.4.1"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tim Clark", email = "TimClark@iot.IN.gov" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "arcgis>=2.4.3",
+    "dash>=4.4",
+    "dash-bootstrap-components>=2.0.4",
+    "dash-extensions>=2.0.5",
+    "feedgen>=1.0.0",
+    "feedgenerator>=2.2.1",
+    "jupyter>=1.1.1",
+    "numpy>=2.5.0",
+    "plotly>=6.8.0",
+    "polars>=1.42.1",
+    "polars-st>=0.7.0",
+    "pytz>=2026.2",
+    "toml>=0.10.2",
+    "waitress>=3.0.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.5,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "healthcheck",
+]
+
+[project.scripts]
+portal-health = "portal_health.__init__:main"
+healthcheck = "healthcheck.__init__:main"
